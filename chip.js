@@ -85,7 +85,9 @@
 
   function chip(panza) {
     const x = panza.getContext('webgl', { alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
-    if (!x) return;
+    // Fără placă video, rămâne o poză cu ea.
+    const poza = () => { panza.classList.remove('viu'); panza.classList.add('poza'); };
+    if (!x) return poza();
     const program = x.createProgram();
     for (const [fel, text] of [[x.VERTEX_SHADER, VARF], [x.FRAGMENT_SHADER, DESEN]]) {
       const s = x.createShader(fel);
@@ -94,7 +96,7 @@
       x.attachShader(program, s);
     }
     x.linkProgram(program);
-    if (!x.getProgramParameter(program, x.LINK_STATUS)) return;
+    if (!x.getProgramParameter(program, x.LINK_STATUS)) return poza();
     x.useProgram(program);
     x.bindBuffer(x.ARRAY_BUFFER, x.createBuffer());
     x.bufferData(x.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), x.STATIC_DRAW);
@@ -105,6 +107,8 @@
     const loc = n => x.getUniformLocation(program, n);
     const unde = Object.fromEntries(['t', 'g', 'b', 'turt', 'cap', 'rosu', 'clip', 'vesel', 'ochi'].map(n => [n, loc(n)]));
     const s = { g: 0, b: 0, vesel: 0, cap: 0, ox: 0, oy: 0 };
+    let oprit = false;
+    panza.addEventListener('webglcontextlost', () => { oprit = true; cancelAnimationFrame(cerut); poza(); });
     let seVede = true, cerut = 0, timp = 0, ultim = 0;
 
     function cadru(acum) {
@@ -139,7 +143,7 @@
       panza.classList.add('viu');
       if (!linistit.matches) porneste();
     }
-    function porneste() { if (seVede) cerut ||= requestAnimationFrame(cadru); }
+    function porneste() { if (seVede && !oprit) cerut ||= requestAnimationFrame(cadru); }
     const ochi = new IntersectionObserver(e => { seVede = e.at(-1).isIntersecting; porneste(); });
     ochi.observe(panza);
     const schimbat = new MutationObserver(porneste);

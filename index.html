@@ -6,6 +6,15 @@
 <title data-en="Lea, for one person">Lea, pentru un singur om</title>
 <meta name="description" data-en-content="Lea lives on your laptop, remembers what you tell her and forgets what you ask her to." content="Lea stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.">
 <meta name="theme-color" content="#a9b6c2">
+<link rel="icon" href="poze/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="poze/icon.png">
+<link rel="canonical" href="https://hilea.eu/">
+<meta property="og:title" content="Lea nu știe totul. Te știe pe tine.">
+<meta property="og:description" content="Stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.">
+<meta property="og:url" content="https://hilea.eu/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hilea.eu/poze/distribuie.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="poze/mare.webp">
 <style>
 @font-face{font-family:Onest;src:url(fonturi/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -41,7 +50,8 @@ nav button{background:rgba(255,255,255,.6)}
 nav a:hover,nav button:hover{background:#fff}
 .centru{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 11vh}
 .chip{opacity:0;transition:opacity .5s}
-.chip.viu{opacity:1}
+.chip.viu,.chip.poza{opacity:1}
+.chip.poza{background:url(poze/chip.webp) 50%/contain no-repeat}
 .centru .chip{width:clamp(190px,25vw,290px);aspect-ratio:1}
 h1{font-size:clamp(35px,5.9vw,84px);line-height:1.05;letter-spacing:-.034em;margin-top:6px}
 h1 span{display:block}
@@ -69,8 +79,8 @@ section{padding-block:clamp(72px,10vw,140px)}
 .stari{display:flex;gap:4px;margin-top:4px}
 .stari button{font:500 14px/20px Onest,system-ui,sans-serif;color:var(--cerneala);border:0;background:none;padding:12px 13px;border-radius:99px;cursor:pointer}
 .stari button[aria-pressed=true]{background:#fff}
-.f2{background:#f7f5f1;align-items:stretch;justify-content:flex-start;padding:22px 0 0 26px;font:19px/38px Literata,Georgia,serif;background-image:repeating-linear-gradient(transparent 0 37px,#e2ddd3 37px 38px);background-position:0 22px}
-.f2 i{font-style:normal;white-space:nowrap}
+.f2{background:#f7f5f1;align-items:stretch;justify-content:flex-start;padding:22px 0 0 26px;font:19px/38px Literata,Georgia,serif;container-type:inline-size;background-image:repeating-linear-gradient(transparent 0 37px,#e2ddd3 37px 38px);background-position:0 22px}
+.f2 i{font-style:normal;font-size:min(19px,6.6cqi);white-space:nowrap}
 .f3{background:url(poze/mare.webp) 80% 60%/cover;padding:20px}
 .f3 img{border-radius:14px 14px 0 0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 
@@ -107,6 +117,7 @@ footer p{max-width:56em}
 @media(max-width:480px){nav a{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mare::before,.centru h1,.centru p{animation:none}}
 </style>
+<noscript><style>.chip{opacity:1;background:url(poze/chip.webp) 50%/contain no-repeat}#limba,.stari{display:none}</style></noscript>
 </head>
 <body>
 <header class="mare">

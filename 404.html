@@ -2,8 +2,20 @@
 <html lang="ro">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/poze/icon.png" type="image/png">
 <title>Pagina nu mai e aici</title>
 <style>body{margin:0;min-height:100svh;display:grid;place-content:center;gap:16px;text-align:center;padding:20px;background:#c3c9cb url(/poze/mare.webp) 50% 40%/cover;color:#14211f;font:18px/1.5 system-ui,"Segoe UI",sans-serif}h1{font-size:36px;font-weight:500;margin:0}a{color:inherit}</style>
 <h1>Pagina nu mai e aici</h1>
 <a href="/">Mergi la Lea</a>
+<script>
+{
+  let limba = null;
+  try { limba = localStorage.getItem('limba'); } catch {}
+  if (limba !== 'ro' && (limba === 'en' || !/^(ro|mo)\b/i.test(navigator.language))) {
+    document.documentElement.lang = 'en';
+    document.title = document.querySelector('h1').textContent = 'This page is gone';
+    document.querySelector('a').textContent = 'Go to Lea';
+  }
+}
+</script>
 </html>
