@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lea, pentru un singur om</title>
-<meta name="description" content="Lea stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.">
+<title data-en="Lea, for one person">Lea, pentru un singur om</title>
+<meta name="description" data-en-content="Lea lives on your laptop, remembers what you tell her and forgets what you ask her to." content="Lea stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.">
 <meta name="theme-color" content="#a9b6c2">
 <link rel="preload" as="image" href="poze/mare.webp">
 <style>
@@ -18,31 +18,41 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:17px/1.6 Onest,system-ui,"Segoe UI",sans-serif;color:var(--cerneala);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-weight:500;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
-h2{font-size:clamp(29px,3.7vw,46px)}
+h2{font-size:clamp(30px,4.1vw,54px);line-height:1.08;letter-spacing:-.03em}
 h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
 p{text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--apa);outline-offset:4px;border-radius:8px}
 .lat{max-width:1180px;margin-inline:auto;padding-inline:max(20px,4vw)}
 
-.mare{position:relative;min-height:100svh;display:flex;flex-direction:column;background:#c3c9cb url(poze/mare.webp) 50% 40%/cover}
+.mare{position:relative;min-height:100svh;display:flex;flex-direction:column;background:#c3c9cb;overflow:hidden;isolation:isolate}
+.mare::before{content:"";position:absolute;inset:-3%;z-index:-2;background:url(poze/mare.webp) 50% 40%/cover;animation:marea 36s ease-in-out infinite alternate}
+.mare::after{content:"";position:absolute;inset:auto 0 0;height:24%;z-index:-1;background:linear-gradient(#fff0,#fff)}
+@keyframes marea{from{transform:none}to{transform:scale(1.07) translateX(-1.2%)}}
+@keyframes vine{from{opacity:0;transform:translateY(14px)}}
+.centru h1,.centru p{animation:vine 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.centru p{animation-delay:.18s}
+.centru p.lucru{animation-delay:.34s}
 nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px;width:100%}
 nav b{font-weight:600;font-size:20px;letter-spacing:-.02em}
-nav a{text-decoration:none;padding:11px 18px;border-radius:99px;background:rgba(255,255,255,.62);font-size:15px;line-height:22px}
-nav a:hover{background:#fff}
+nav span{display:flex;gap:4px}
+nav a,nav button{font:500 15px/22px Onest,system-ui,sans-serif;color:inherit;text-decoration:none;border:0;background:none;padding:11px 16px;border-radius:99px;cursor:pointer}
+nav button{background:rgba(255,255,255,.6)}
+nav a:hover,nav button:hover{background:#fff}
 .centru{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 11vh}
 .chip{opacity:0;transition:opacity .5s}
 .chip.viu{opacity:1}
 .centru .chip{width:clamp(190px,25vw,290px);aspect-ratio:1}
-h1{font-size:clamp(37px,5.6vw,72px);margin-top:4px}
+h1{font-size:clamp(35px,5.9vw,84px);line-height:1.05;letter-spacing:-.034em;margin-top:6px}
 h1 span{display:block}
 .centru p.lucru{margin-top:26px;font-size:15px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.5)}
-.centru p{margin-top:20px;max-width:33em;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+.centru p{text-wrap:balance;margin-top:20px;max-width:33em;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
 
 section{padding-block:clamp(72px,10vw,140px)}
 .cap{max-width:38em}
 .cap p{margin-top:16px;color:var(--stins);font-size:18px}
-.ecran{margin-top:clamp(32px,4.5vw,60px);border-radius:clamp(12px,1.8vw,24px);overflow:hidden;box-shadow:0 40px 90px -30px rgba(20,50,55,.42)}
+.ecran{margin-top:clamp(32px,4.5vw,60px);padding:clamp(5px,.75vw,10px);border-radius:clamp(18px,2.4vw,34px);background:linear-gradient(150deg,#fff,#dfe7e6 45%,#f6f3ee);box-shadow:0 0 0 1px rgba(20,60,60,.09),0 2px 6px rgba(20,50,55,.07),0 60px 110px -40px rgba(20,50,55,.45)}
+.ecran div{overflow:hidden;border-radius:clamp(13px,1.7vw,25px)}
 .nota{margin-top:16px;font-size:14px;color:var(--stins)}
 
 .minte{background:var(--fum)}
@@ -71,14 +81,16 @@ section{padding-block:clamp(72px,10vw,140px)}
 .f6{background:#e6e4ea;padding:24px 24px 0;justify-content:flex-start}
 .f6 img{border-radius:16px 16px 0 0;width:100%}
 
-.adanc{background:var(--adanc);color:#eef6f4}
+.adanc{background:var(--adanc) linear-gradient(#0b2b2f8c,#0b2b2f8c),var(--adanc);background:linear-gradient(90deg,#08262ae0,#08262aa6),#0c3336 url(poze/adanc.webp) 50%/cover;color:#eef6f4}
 .adanc dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);margin-top:clamp(32px,4.5vw,56px)}
 .adanc dt{font-weight:500;font-size:20px;padding-bottom:14px;border-bottom:1px solid #ffffff38}
 .adanc dd{padding-block:14px;border-bottom:1px solid #ffffff1f;color:#d3e4e1}
 
+.final{background:linear-gradient(#fff,#fff0 34%),#d9d3cb url(poze/mare.webp) 50% 92%/cover}
+.final .cap p,.final .urmeaza li{color:#33423f}
 .urmeaza{list-style:none;padding:0;margin-top:14px}
-.urmeaza li{padding-block:14px;border-top:1px solid #dbe2e0;color:var(--stins)}
-footer{background:var(--fum);padding-block:32px;font-size:14px;color:var(--stins)}
+.urmeaza li{padding-block:14px;border-top:1px solid #14211f26;color:var(--stins)}
+footer{background:#fff;padding-block:32px;font-size:14px;color:var(--stins)}
 footer .lat{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
 footer p{max-width:56em}
 
@@ -88,72 +100,77 @@ footer p{max-width:56em}
   .ecran img{width:218%;max-width:none;margin-left:-118%}
   .centru{padding-bottom:9vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .ecran,.trei article{animation:urca linear backwards;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes urca{from{transform:translateY(46px)}}
+}}
+@media(max-width:480px){nav a{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mare::before,.centru h1,.centru p{animation:none}}
 </style>
 </head>
 <body>
 <header class="mare">
-  <nav class="lat"><b>Lea</b><a href="#ecran">Vezi cum arată</a></nav>
+  <nav class="lat"><b>Lea</b><span><a href="#ecran" data-en="See how it looks">Vezi cum arată</a><button type="button" id="limba" lang="en">English</button></span></nav>
   <div class="centru">
-    <canvas class="chip" width="580" height="580" role="img" aria-label="Chipul lui Lea, o picătură verde ca marea, cu doi ochi"></canvas>
-    <h1><span>Lea nu știe totul.</span> <span>Te știe pe tine.</span></h1>
-    <p>Stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.</p>
-    <p class="lucru">În dezvoltare, pentru laptopuri cu Windows</p>
+    <canvas class="chip" width="580" height="580" role="img" data-en-label="Lea’s face, a sea-green drop with two eyes" aria-label="Chipul lui Lea, o picătură verde ca marea, cu doi ochi"></canvas>
+    <h1><span data-en="Lea doesn’t know everything.">Lea nu știe totul.</span> <span data-en="She knows you.">Te știe pe tine.</span></h1>
+    <p data-en="She lives on your laptop, remembers what you tell her and forgets what you ask her to.">Stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.</p>
+    <p class="lucru" data-en="In development, for Windows laptops">În dezvoltare, pentru laptopuri cu Windows</p>
   </div>
 </header>
 <main>
   <section id="ecran"><div class="lat">
-    <div class="cap"><h2>Tu lucrezi. Ea e alături.</h2>
-    <p>Scrii, asculți, îți deschizi fișierele și site-urile într-un singur loc. Lea stă lângă ce faci și răspunde când o întrebi.</p></div>
-    <div class="ecran"><img src="poze/lea.webp" width="2880" height="1560" alt="Ecranul LEA: o pagină deschisă în Scrie, iar lângă ea Lea răspunde la întrebarea „Ce știi despre mine?”"></div>
-    <p class="nota">Imagine din LEA, cu un text de exemplu.</p>
+    <div class="cap"><h2 data-en="You work. She’s with you.">Tu lucrezi. Ea e alături.</h2>
+    <p data-en="Write, listen, open your files and websites, all in one place. Lea stays beside what you are doing and answers when you ask.">Scrii, asculți, îți deschizi fișierele și site-urile într-un singur loc. Lea stă lângă ce faci și răspunde când o întrebi.</p></div>
+    <div class="ecran"><div><img src="poze/lea.webp" width="2880" height="1560" data-en-alt="The LEA screen: a page open in Write and, beside it, Lea answering “What do you know about me?”" alt="Ecranul LEA: o pagină deschisă în Scrie, iar lângă ea Lea răspunde la întrebarea „Ce știi despre mine?”"></div></div>
+    <p class="nota" data-en="A picture from LEA, with sample text. Lea speaks Romanian for now.">Imagine din LEA, cu un text de exemplu.</p>
   </div></section>
 
   <section class="minte"><div class="lat doi">
-    <div class="cap"><h2>Îi spui o dată și ține minte</h2>
-    <p>Ce nu mai confirmi se stinge cu timpul. Ce vrei să dispară, dispare când îi spui.</p></div>
+    <div class="cap"><h2 data-en="Tell her once and she remembers">Îi spui o dată și ține minte</h2>
+    <p data-en="What you stop confirming fades with time. What you want gone is gone when you say so.">Ce nu mai confirmi se stinge cu timpul. Ce vrei să dispară, dispare când îi spui.</p></div>
     <ul class="vorba">
-      <li class="tu">Ține minte că îmi place cafeaua pe balcon, dimineața</li>
-      <li class="ea">Am ținut minte. Rămâne numai aici, pe laptop. Dacă te răzgândești, scrie „uită asta”.</li>
-      <li class="tu">Ce știi despre mine?</li>
-      <li class="ea">Îți place cafeaua pe balcon, dimineața.</li>
+      <li class="tu" data-en="Remember that I like my coffee on the balcony, in the morning">Ține minte că îmi place cafeaua pe balcon, dimineața</li>
+      <li class="ea" data-en="I will remember. It stays only here, on your laptop. If you change your mind, write “forget this”.">Am ținut minte. Rămâne numai aici, pe laptop. Dacă te răzgândești, scrie „uită asta”.</li>
+      <li class="tu" data-en="What do you know about me?">Ce știi despre mine?</li>
+      <li class="ea" data-en="You like your coffee on the balcony, in the morning.">Îți place cafeaua pe balcon, dimineața.</li>
     </ul>
   </div></section>
 
   <section><div class="lat">
-    <h2>Ce merge deja</h2>
+    <h2 data-en="What already works">Ce merge deja</h2>
     <div class="trei">
-      <article><div class="fata f1"><canvas class="chip" id="chip2" width="352" height="352" role="img" aria-label="Chipul lui Lea"></canvas>
-        <div class="stari"><button type="button" aria-pressed="true" data-stare="asculta">Ascultă</button><button type="button" aria-pressed="false" data-stare="gandeste">Se gândește</button><button type="button" aria-pressed="false" data-stare="rade">Râde</button></div></div>
-        <h3>Un chip, nu o rotiță</h3><p>Vezi când te ascultă și când se gândește. Are și voce, făcută chiar pe laptop.</p></article>
-      <article><div class="fata f2" aria-hidden="true"><i>Plecăm vineri după prânz.</i><i>Sâmbătă, cafea pe terasă</i><i>și o plimbare până la far.</i><i>De luat: cartea începută,</i><i>o pătură, căștile.</i></div>
-        <h3>Pagini care arată a carte</h3><p>Scrii pe toată pagina, iar Lea ți-o poate citi cu voce tare.</p></article>
-      <article><div class="fata f3"><img src="poze/sunete.webp" alt="Sunetele din LEA: Ploaie, Valuri, Vânt, Foc în sobă, Zgomot lin"></div>
-        <h3>Liniște la un click</h3><p>Ploaie, valuri sau foc în sobă, cât lucrezi ori te odihnești.</p></article>
-      <article><div class="fata f4"><p class="tu">deschide scrie</p><p class="ea">Am deschis Scrie.</p></div>
-        <h3>Îi ceri și face</h3><p>Deschide și închide aplicații, foldere și setări. Te înțelege și când scrii cu greșeli.</p></article>
-      <article><div class="fata f5"><img src="poze/norisori.webp" alt="Patru ferestre din LEA strânse în norișori mici, jos pe ecran"></div>
-        <h3>Ferestre care se fac norișori</h3><p>Strângi o fereastră într-un nor mic și o ai la îndemână cât lucrezi la altceva.</p></article>
-      <article><div class="fata f6"><img src="poze/unelte.webp" alt="Funcțiile din VV Studio: Stil, Lumină și culoare, Alt fundal, Decupează"></div>
-        <h3>Fiecare aplicație cu uneltele ei</h3><p>În VV Studio retușezi o poză chiar pe laptop, iar originalul rămâne neschimbat.</p></article>
+      <article><div class="fata f1"><canvas class="chip" id="chip2" width="352" height="352" role="img" data-en-label="Lea’s face" aria-label="Chipul lui Lea"></canvas>
+        <div class="stari"><button type="button" aria-pressed="true" data-stare="asculta" data-en="Listening">Ascultă</button><button type="button" aria-pressed="false" data-stare="gandeste" data-en="Thinking">Se gândește</button><button type="button" aria-pressed="false" data-stare="rade" data-en="Laughing">Râde</button></div></div>
+        <h3 data-en="A face, not a spinner">Un chip, nu o rotiță</h3><p data-en="You can see when she is listening and when she is thinking. She has a voice too, made right on the laptop.">Vezi când te ascultă și când se gândește. Are și voce, făcută chiar pe laptop.</p></article>
+      <article><div class="fata f2" aria-hidden="true"><i data-en="We leave on Friday, after lunch.">Plecăm vineri după prânz.</i><i data-en="Saturday, coffee outside">Sâmbătă, cafea pe terasă</i><i data-en="and a walk to the lighthouse.">și o plimbare până la far.</i><i data-en="To pack: the book I started,">De luat: cartea începută,</i><i data-en="a blanket, my headphones.">o pătură, căștile.</i></div>
+        <h3 data-en="Pages that look like a book">Pagini care arată a carte</h3><p data-en="Write across the whole page, and Lea can read it aloud to you.">Scrii pe toată pagina, iar Lea ți-o poate citi cu voce tare.</p></article>
+      <article><div class="fata f3"><img src="poze/sunete.webp" data-en-alt="Sounds in LEA: rain, waves, wind, fire in the stove, soft noise" alt="Sunetele din LEA: Ploaie, Valuri, Vânt, Foc în sobă, Zgomot lin"></div>
+        <h3 data-en="Quiet in one click">Liniște la un click</h3><p data-en="Rain, waves or a fire in the stove, while you work or rest.">Ploaie, valuri sau foc în sobă, cât lucrezi ori te odihnești.</p></article>
+      <article><div class="fata f4"><p class="tu" data-en="open write">deschide scrie</p><p class="ea" data-en="I opened Write.">Am deschis Scrie.</p></div>
+        <h3 data-en="Ask and she does it">Îi ceri și face</h3><p data-en="She opens and closes apps, folders and settings, even when you make typing mistakes.">Deschide și închide aplicații, foldere și setări. Te înțelege și când scrii cu greșeli.</p></article>
+      <article><div class="fata f5"><img src="poze/norisori.webp" data-en-alt="Four LEA windows folded into small clouds at the bottom of the screen" alt="Patru ferestre din LEA strânse în norișori mici, jos pe ecran"></div>
+        <h3 data-en="Windows that turn into clouds">Ferestre care se fac norișori</h3><p data-en="Fold a window into a small cloud and keep it close while you work on something else.">Strângi o fereastră într-un nor mic și o ai la îndemână cât lucrezi la altceva.</p></article>
+      <article><div class="fata f6"><img src="poze/unelte.webp" data-en-alt="Tools in VV Studio: style, light and colour, another background, crop" alt="Funcțiile din VV Studio: Stil, Lumină și culoare, Alt fundal, Decupează"></div>
+        <h3 data-en="Every app with its own tools">Fiecare aplicație cu uneltele ei</h3><p data-en="In VV Studio you retouch a photo right on the laptop, and the original stays as it was.">În VV Studio retușezi o poză chiar pe laptop, iar originalul rămâne neschimbat.</p></article>
     </div>
   </div></section>
 
   <section class="adanc"><div class="lat">
-    <h2>Știi mereu ce rămâne și ce pleacă</h2>
+    <h2 data-en="You always know what stays and what leaves">Știi mereu ce rămâne și ce pleacă</h2>
     <dl>
-      <div><dt>Rămâne pe laptop</dt><dd>Amintirile despre tine</dd><dd>Paginile și fișierele tale</dd><dd>Vocea lui Lea</dd></div>
-      <div><dt>Pleacă numai dacă pornești tu</dt><dd>Ce cauți pe internet și site-urile pe care le deschizi</dd><dd>Ajutorul din cloud pentru conversație: mesajul tău, ultimele replici și cel mult trei amintiri potrivite</dd></div>
+      <div><dt data-en="Stays on the laptop">Rămâne pe laptop</dt><dd data-en="The memories about you">Amintirile despre tine</dd><dd data-en="Your pages and files">Paginile și fișierele tale</dd><dd data-en="Lea’s voice">Vocea lui Lea</dd></div>
+      <div><dt data-en="Leaves only if you turn it on">Pleacă numai dacă pornești tu</dt><dd data-en="What you search online and the websites you open">Ce cauți pe internet și site-urile pe care le deschizi</dd><dd data-en="Cloud help for conversation: your message, the last few replies and at most three matching memories">Ajutorul din cloud pentru conversație: mesajul tău, ultimele replici și cel mult trei amintiri potrivite</dd></div>
     </dl>
   </div></section>
 
-  <section><div class="lat doi">
-    <div class="cap"><h2>Lea e încă în lucru</h2>
-    <p>Ce vezi aici e din LEA de azi. Deocamdată nu se poate descărca.</p></div>
-    <div><h3>La ce lucrăm acum</h3><ul class="urmeaza"><li>Conversații mai firești</li><li>Mai multe unelte în fiecare aplicație</li><li>O instalare simplă, pentru oricine</li></ul></div>
+  <section class="final"><div class="lat doi">
+    <div class="cap"><h2 data-en="Lea is still being made">Lea e încă în lucru</h2>
+    <p data-en="What you see here is from LEA as it is today. It cannot be downloaded yet.">Ce vezi aici e din LEA de azi. Deocamdată nu se poate descărca.</p></div>
+    <div><h3 data-en="What we are working on now">La ce lucrăm acum</h3><ul class="urmeaza"><li data-en="More natural conversations">Conversații mai firești</li><li data-en="More tools in every app">Mai multe unelte în fiecare aplicație</li><li data-en="A simple setup, for anyone">O instalare simplă, pentru oricine</li></ul></div>
   </div></section>
 </main>
-<footer><div class="lat"><p>Lea e un program, nu un om și nu un medic. Dacă tu sau cineva de lângă tine e în pericol, sună la 112.</p><p>VV Technologies, 2026</p></div></footer>
+<footer><div class="lat"><p data-en="Lea is a program, not a person and not a doctor. If you or someone near you is in danger, call 112 or your local emergency number.">Lea e un program, nu un om și nu un medic. Dacă tu sau cineva de lângă tine e în pericol, sună la 112.</p><p>VV Technologies, 2026</p></div></footer>
 <script src="chip.js"></script>
 <script>
 {
@@ -161,6 +178,30 @@ footer p{max-width:56em}
   for (const b of butoane) b.addEventListener('click', () => {
     document.getElementById('chip2').dataset.stare = b.dataset.stare;
     for (const a of butoane) a.setAttribute('aria-pressed', a === b);
+  });
+
+  // Limba: româna e scrisă în pagină, engleza stă în data-en. Prima dată se ia din browser, apoi se ține minte alegerea.
+  const texte = [];
+  for (const [cheie, atribut] of [['data-en'], ['data-en-alt', 'alt'], ['data-en-label', 'aria-label'], ['data-en-content', 'content']]) {
+    for (const e of document.querySelectorAll(`[${cheie}]`)) {
+      const pune = t => atribut ? e.setAttribute(atribut, t) : e.textContent = t;
+      texte.push({ pune, ro: atribut ? e.getAttribute(atribut) : e.textContent, en: e.getAttribute(cheie) });
+    }
+  }
+  const limba = document.getElementById('limba');
+  function vorbeste(l) {
+    for (const t of texte) t.pune(t[l]);
+    document.documentElement.lang = l;
+    limba.textContent = l === 'ro' ? 'English' : 'Română';
+    limba.lang = l === 'ro' ? 'en' : 'ro';
+  }
+  let aleasa = null;
+  try { aleasa = localStorage.getItem('limba'); } catch {}
+  vorbeste(aleasa === 'en' || aleasa === 'ro' ? aleasa : /^(ro|mo)\b/i.test(navigator.language) ? 'ro' : 'en');
+  limba.addEventListener('click', () => {
+    const l = document.documentElement.lang === 'ro' ? 'en' : 'ro';
+    vorbeste(l);
+    try { localStorage.setItem('limba', l); } catch {}
   });
 }
 </script>
