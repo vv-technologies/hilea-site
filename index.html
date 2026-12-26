@@ -44,10 +44,12 @@ a{color:inherit}
 .centru p.lucru{animation-delay:.34s}
 nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px;width:100%}
 nav b{font-weight:600;font-size:20px;letter-spacing:-.02em}
-nav span{display:flex;gap:4px}
+nav span{display:flex;align-items:center;gap:4px}
+nav #limba{gap:0;padding:3px;border-radius:99px;background:rgba(255,255,255,.45)}
 nav a,nav button{font:500 15px/22px Onest,system-ui,sans-serif;color:inherit;text-decoration:none;border:0;background:none;padding:11px 16px;border-radius:99px;cursor:pointer}
-nav button{background:rgba(255,255,255,.6)}
-nav a:hover,nav button:hover{background:#fff}
+nav button{min-width:44px;padding-inline:12px;color:#33423f}
+nav button[aria-pressed=true]{background:#fff;color:var(--cerneala)}
+nav a:hover{background:#fff}
 .centru{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 11vh}
 .chip{opacity:0;transition:opacity .5s}
 .chip.viu,.chip.poza{opacity:1}
@@ -121,7 +123,7 @@ footer p{max-width:56em}
 </head>
 <body>
 <header class="mare">
-  <nav class="lat"><b>Lea</b><span><a href="#ecran" data-en="See how it looks">Vezi cum arată</a><button type="button" id="limba" lang="en">English</button></span></nav>
+  <nav class="lat"><b>Lea</b><span><a href="#ecran" data-en="See how it looks">Vezi cum arată</a><span id="limba" role="group" data-en-label="Language" aria-label="Limba"><button type="button" value="ro" lang="ro" aria-label="Română" aria-pressed="true">RO</button><button type="button" value="en" lang="en" aria-label="English" aria-pressed="false">EN</button></span></span></nav>
   <div class="centru">
     <canvas class="chip" width="580" height="580" role="img" data-en-label="Lea’s face, a sea-green drop with two eyes" aria-label="Chipul lui Lea, o picătură verde ca marea, cu doi ochi"></canvas>
     <h1><span data-en="Lea doesn’t know everything.">Lea nu știe totul.</span> <span data-en="She knows you.">Te știe pe tine.</span></h1>
@@ -199,20 +201,18 @@ footer p{max-width:56em}
       texte.push({ pune, ro: atribut ? e.getAttribute(atribut) : e.textContent, en: e.getAttribute(cheie) });
     }
   }
-  const limba = document.getElementById('limba');
+  const limba = document.querySelectorAll('#limba button');
   function vorbeste(l) {
     for (const t of texte) t.pune(t[l]);
     document.documentElement.lang = l;
-    limba.textContent = l === 'ro' ? 'English' : 'Română';
-    limba.lang = l === 'ro' ? 'en' : 'ro';
+    for (const b of limba) b.setAttribute('aria-pressed', b.value === l);
   }
   let aleasa = null;
   try { aleasa = localStorage.getItem('limba'); } catch {}
   vorbeste(aleasa === 'en' || aleasa === 'ro' ? aleasa : /^(ro|mo)\b/i.test(navigator.language) ? 'ro' : 'en');
-  limba.addEventListener('click', () => {
-    const l = document.documentElement.lang === 'ro' ? 'en' : 'ro';
-    vorbeste(l);
-    try { localStorage.setItem('limba', l); } catch {}
+  for (const b of limba) b.addEventListener('click', () => {
+    vorbeste(b.value);
+    try { localStorage.setItem('limba', b.value); } catch {}
   });
 }
 </script>
