@@ -4,7 +4,7 @@ Site-ul de prezentare pentru Lea. O singură pagină, fără cookie-uri și făr
 
 - `index.html`: pagina, cu aspectul în ea
 - `chip.js`: chipul lui Lea, același desen ca în program
-- `poze/`: marea (Didier Baertschiger, CC0) și două imagini din LEA, cu text de exemplu
+- `poze/`: marea (Didier Baertschiger, CC0) și imagini din LEA, cu text de exemplu
 - `fonturi/`: Onest și Literata, cu licența lor
 - `sw.js`: șterge la vizitatorii vechi copiile paginilor de pe site-ul dinainte
 - `404.html`: ce vede cine deschide o adresă veche

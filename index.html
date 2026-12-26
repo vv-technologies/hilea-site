@@ -36,6 +36,7 @@ nav a:hover{background:#fff}
 .centru .chip{width:clamp(190px,25vw,290px);aspect-ratio:1}
 h1{font-size:clamp(37px,5.6vw,72px);margin-top:4px}
 h1 span{display:block}
+.centru p.lucru{margin-top:26px;font-size:15px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.5)}
 .centru p{margin-top:20px;max-width:33em;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
 
 section{padding-block:clamp(72px,10vw,140px)}
@@ -50,7 +51,7 @@ section{padding-block:clamp(72px,10vw,140px)}
 .vorba .tu{align-self:flex-end;background:#fff;border-radius:22px 22px 7px 22px;padding:12px 20px;max-width:88%}
 .vorba .ea{max-width:88%;padding:4px 2px 12px}
 
-.trei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(32px,4.5vw,56px)}
+.trei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,56px) clamp(20px,2.6vw,36px);margin-top:clamp(32px,4.5vw,56px)}
 .fata{height:272px;border-radius:22px;overflow:hidden;margin-bottom:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .trei p{color:var(--stins);margin-top:6px;font-size:16px}
 .f1{background:#dcebe8}
@@ -63,13 +64,20 @@ section{padding-block:clamp(72px,10vw,140px)}
 .f3{background:url(poze/mare.webp) 80% 60%/cover;padding:20px}
 .f3 img{border-radius:14px 14px 0 0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 
+.f4{background:#e9eef4;align-items:stretch;gap:14px;padding:0 26px}
+.trei .f4 p{margin:0;color:var(--cerneala);font-size:17px}
+.f4 .tu{align-self:flex-end;background:#fff;border-radius:20px 20px 6px 20px;padding:10px 18px}
+.f5 img{width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.f6{background:#e6e4ea;padding:24px 24px 0;justify-content:flex-start}
+.f6 img{border-radius:16px 16px 0 0;width:100%}
+
 .adanc{background:var(--adanc);color:#eef6f4}
 .adanc dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);margin-top:clamp(32px,4.5vw,56px)}
 .adanc dt{font-weight:500;font-size:20px;padding-bottom:14px;border-bottom:1px solid #ffffff38}
 .adanc dd{padding-block:14px;border-bottom:1px solid #ffffff1f;color:#d3e4e1}
 
-.stadiu{text-align:center}
-.stadiu .cap{margin-inline:auto}
+.urmeaza{list-style:none;padding:0;margin-top:14px}
+.urmeaza li{padding-block:14px;border-top:1px solid #dbe2e0;color:var(--stins)}
 footer{background:var(--fum);padding-block:32px;font-size:14px;color:var(--stins)}
 footer .lat{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
 footer p{max-width:56em}
@@ -90,6 +98,7 @@ footer p{max-width:56em}
     <canvas class="chip" width="580" height="580" role="img" aria-label="Chipul lui Lea, o picătură verde ca marea, cu doi ochi"></canvas>
     <h1><span>Lea nu știe totul.</span> <span>Te știe pe tine.</span></h1>
     <p>Stă pe laptopul tău, ține minte ce îi spui și uită ce îi ceri să uite.</p>
+    <p class="lucru">În dezvoltare, pentru laptopuri cu Windows</p>
   </div>
 </header>
 <main>
@@ -112,7 +121,7 @@ footer p{max-width:56em}
   </div></section>
 
   <section><div class="lat">
-    <h2>Făcută să stai bine în ea</h2>
+    <h2>Ce merge deja</h2>
     <div class="trei">
       <article><div class="fata f1"><canvas class="chip" id="chip2" width="352" height="352" role="img" aria-label="Chipul lui Lea"></canvas>
         <div class="stari"><button type="button" aria-pressed="true" data-stare="asculta">Ascultă</button><button type="button" aria-pressed="false" data-stare="gandeste">Se gândește</button><button type="button" aria-pressed="false" data-stare="rade">Râde</button></div></div>
@@ -121,6 +130,12 @@ footer p{max-width:56em}
         <h3>Pagini care arată a carte</h3><p>Scrii pe toată pagina, iar Lea ți-o poate citi cu voce tare.</p></article>
       <article><div class="fata f3"><img src="poze/sunete.webp" alt="Sunetele din LEA: Ploaie, Valuri, Vânt, Foc în sobă, Zgomot lin"></div>
         <h3>Liniște la un click</h3><p>Ploaie, valuri sau foc în sobă, cât lucrezi ori te odihnești.</p></article>
+      <article><div class="fata f4"><p class="tu">deschide scrie</p><p class="ea">Am deschis Scrie.</p></div>
+        <h3>Îi ceri și face</h3><p>Deschide și închide aplicații, foldere și setări. Te înțelege și când scrii cu greșeli.</p></article>
+      <article><div class="fata f5"><img src="poze/norisori.webp" alt="Patru ferestre din LEA strânse în norișori mici, jos pe ecran"></div>
+        <h3>Ferestre care se fac norișori</h3><p>Strângi o fereastră într-un nor mic și o ai la îndemână cât lucrezi la altceva.</p></article>
+      <article><div class="fata f6"><img src="poze/unelte.webp" alt="Funcțiile din VV Studio: Stil, Lumină și culoare, Alt fundal, Decupează"></div>
+        <h3>Fiecare aplicație cu uneltele ei</h3><p>În VV Studio retușezi o poză chiar pe laptop, iar originalul rămâne neschimbat.</p></article>
     </div>
   </div></section>
 
@@ -132,8 +147,11 @@ footer p{max-width:56em}
     </dl>
   </div></section>
 
-  <section class="stadiu"><div class="lat"><div class="cap"><h2>Lea e încă în lucru</h2>
-    <p>O construim pentru laptopuri cu Windows. Când o poți încerca și tu, o găsești aici.</p></div></div></section>
+  <section><div class="lat doi">
+    <div class="cap"><h2>Lea e încă în lucru</h2>
+    <p>Ce vezi aici e din LEA de azi. Deocamdată nu se poate descărca.</p></div>
+    <div><h3>La ce lucrăm acum</h3><ul class="urmeaza"><li>Conversații mai firești</li><li>Mai multe unelte în fiecare aplicație</li><li>O instalare simplă, pentru oricine</li></ul></div>
+  </div></section>
 </main>
 <footer><div class="lat"><p>Lea e un program, nu un om și nu un medic. Dacă tu sau cineva de lângă tine e în pericol, sună la 112.</p><p>VV Technologies, 2026</p></div></footer>
 <script src="chip.js"></script>
